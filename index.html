@@ -4,449 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Online študijné portfólio pre predmet BPH_USPI (Podniková informatika, ESF MUNI) – profil, predmety 1. semestra, projekty a reflektívna esej.">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'none'; object-src 'none';">
   <title>Študijné portfólio | Podniková informatika – ESF MUNI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0b0d12;
-      --card: #13161f;
-      --card-hover: #181c27;
-      --border: #232836;
-      --text: #eef0f6;
-      --muted: #949cb0;
-      --purple: #8b5cf6;
-      --purple-soft: rgba(139, 92, 246, 0.14);
-      --purple-border: rgba(139, 92, 246, 0.35);
-      --green: #10b981;
-      --green-soft: rgba(16, 185, 129, 0.12);
-      --green-border: rgba(16, 185, 129, 0.35);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .wrapper {
-      width: 100%;
-      max-width: 840px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem 3rem;
-      flex: 1;
-    }
-
-    /* Navigation Bar */
-    .navbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-bottom: 1.25rem;
-      margin-bottom: 2rem;
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: -0.01em;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--purple), var(--green));
-    }
-
-    .nav-tabs {
-      display: flex;
-      gap: 0.4rem;
-      background: var(--card);
-      padding: 0.3rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      appearance: none;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.875rem;
-      font-weight: 500;
-      padding: 0.45rem 0.9rem;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .tab-btn:hover {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    .tab-btn.active {
-      color: var(--text);
-      background: var(--purple-soft);
-      border-color: var(--purple-border);
-      font-weight: 600;
-    }
-
-    .tab-btn:focus-visible,
-    .toggle-btn:focus-visible {
-      outline: 2px solid var(--purple);
-      outline-offset: 2px;
-    }
-
-    /* Tab Panels */
-    .tab-panel {
-      display: none;
-      animation: fadeIn 0.25s ease forwards;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Cards & Typography */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.75rem;
-      margin-bottom: 1.25rem;
-      transition: border-color 0.2s ease;
-    }
-
-    .card:hover {
-      border-color: #2f3649;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.3rem 0.7rem;
-      border-radius: 999px;
-      background: var(--green-soft);
-      color: var(--green);
-      border: 1px solid var(--green-border);
-      margin-bottom: 1rem;
-    }
-
-    h1 {
-      font-size: 1.85rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.25;
-      margin-bottom: 0.85rem;
-      color: #ffffff;
-    }
-
-    h2 {
-      font-size: 1.15rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      margin-bottom: 1rem;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-    }
-
-    h2 .indicator {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--purple);
-      flex-shrink: 0;
-    }
-
-    h2 .indicator.green {
-      background: var(--green);
-    }
-
-    p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 0.95rem;
-    }
-
-    p:last-child {
-      margin-bottom: 0;
-    }
-
-    strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    /* Tech Stack Grid */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-      margin-top: 0.5rem;
-    }
-
-    .skill-box {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.15rem;
-    }
-
-    .skill-title {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 0.65rem;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .tag {
-      font-size: 0.78rem;
-      font-weight: 500;
-      padding: 0.25rem 0.6rem;
-      border-radius: 6px;
-      background: #1a1f2c;
-      color: #cbd2e1;
-      border: 1px solid #2a3142;
-    }
-
-    /* Courses & Projects Lists */
-    .item-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .item-row {
-      padding: 1rem 1.15rem;
-      background: rgba(255, 255, 255, 0.015);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .item-row:hover {
-      background: var(--card-hover);
-      border-color: #2e3548;
-    }
-
-    .item-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.35rem;
-      flex-wrap: wrap;
-    }
-
-    .item-title {
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--text);
-    }
-
-    .code-pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.18rem 0.5rem;
-      border-radius: 5px;
-      background: var(--purple-soft);
-      color: #c4b5fd;
-      border: 1px solid var(--purple-border);
-    }
-
-    .code-pill.green {
-      background: var(--green-soft);
-      color: #6ee7b7;
-      border-color: var(--green-border);
-    }
-
-    .item-desc {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin: 0;
-    }
-
-    /* Essay Tab Specific */
-    .status-banner {
-      background: var(--green-soft);
-      border: 1px dashed var(--green-border);
-      border-radius: 12px;
-      padding: 1.25rem 1.4rem;
-      margin-bottom: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-
-    .status-banner-title {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--green);
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .status-banner p {
-      font-size: 0.9rem;
-      color: var(--text);
-      margin: 0;
-    }
-
-    .toggle-btn {
-      appearance: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-top: 0.5rem;
-      padding: 0.6rem 1.1rem;
-      font-family: inherit;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: #ffffff;
-      background: var(--purple);
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.18s ease, transform 0.1s ease;
-    }
-
-    .toggle-btn:hover {
-      background: #7c3aed;
-    }
-
-    .toggle-btn:active {
-      transform: scale(0.98);
-    }
-
-    .essay-draft-box {
-      display: none;
-      margin-top: 1.35rem;
-      padding-top: 1.35rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .essay-draft-box.open {
-      display: block;
-      animation: fadeIn 0.25s ease forwards;
-    }
-
-    .essay-draft-box p {
-      font-size: 0.92rem;
-      line-height: 1.72;
-      color: #cbd2e1;
-      margin-bottom: 1rem;
-    }
-
-    .essay-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--border);
-      padding: 0.5rem 0.85rem;
-      border-radius: 6px;
-      margin-bottom: 1rem;
-      display: inline-block;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 1.5rem 1.25rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-
-    /* Responsive */
-    @media (max-width: 640px) {
-      .wrapper {
-        padding: 1.25rem 1rem 2rem;
-      }
-      h1 {
-        font-size: 1.5rem;
-      }
-      .card {
-        padding: 1.35rem;
-      }
-      .skills-grid {
-        grid-template-columns: 1fr;
-      }
-      .navbar {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .nav-tabs {
-        width: 100%;
-      }
-      .tab-btn {
-        flex: 1;
-        text-align: center;
-        padding: 0.45rem 0.5rem;
-        font-size: 0.82rem;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .tab-panel,
-      .essay-draft-box.open {
-        animation: none;
-      }
-      .tab-btn,
-      .card,
-      .item-row,
-      .toggle-btn {
-        transition: none;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -454,7 +19,7 @@
     <!-- Top Navigation -->
     <header class="navbar">
       <div class="brand">
-        <span class="brand-dot"></span>
+        <span class="brand-dot" aria-hidden="true"></span>
         <span>Študijné portfólio</span>
       </div>
       <nav class="nav-tabs" role="tablist" aria-label="Sekcie portfólia">
@@ -464,10 +29,10 @@
       </nav>
     </header>
 
-    <!-- TAB 1: O MNE -->
     <main>
+      <!-- TAB 1: O MNE -->
       <section id="tab-about" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-about">
-        <div class="card">
+        <div class="card hero-card">
           <span class="badge">ESF MUNI · Podniková informatika</span>
           <h1>Prepojenie technológií s biznisom a ekonomikou</h1>
           <p>
@@ -479,7 +44,7 @@
         </div>
 
         <div class="card">
-          <h2><span class="indicator"></span>Zameranie, technológie a nástroje</h2>
+          <h2><span class="indicator" aria-hidden="true"></span>Zameranie, technológie a nástroje</h2>
           <div class="skills-grid">
             <div class="skill-box">
               <div class="skill-title">Dáta, databázy a výskum</div>
@@ -509,7 +74,7 @@
       <!-- TAB 2: PROJEKTY A PREDMETY -->
       <section id="tab-projects" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-projects" hidden>
         <div class="card">
-          <h2><span class="indicator"></span>Predmety 1. semestra a sebareflexia</h2>
+          <h2><span class="indicator" aria-hidden="true"></span>Predmety 1. semestra a sebareflexia</h2>
           <div class="item-list">
             <div class="item-row">
               <div class="item-header">
@@ -578,7 +143,7 @@
         </div>
 
         <div class="card">
-          <h2><span class="indicator green"></span>Mimoškolské a vlastné projekty</h2>
+          <h2><span class="indicator green" aria-hidden="true"></span>Mimoškolské a vlastné projekty</h2>
           <div class="item-list">
             <div class="item-row">
               <div class="item-header">
@@ -609,34 +174,20 @@
         </div>
 
         <div class="card">
-          <h2><span class="indicator"></span>Reflektívna esej – 1. semester</h2>
+          <h2><span class="indicator" aria-hidden="true"></span>Reflektívna esej – 1. semester</h2>
           <p>
             Nižšie je k dispozícii pracovná verzia (draft) reflektívnej eseje mapujúca prechod z FI MUNI na ESF MUNI, priebeh jednotlivých kurzov prvého semestra, prácu s AI nástrojmi a plán prípravy na skúškové obdobie.
           </p>
-          <button id="toggle-essay-btn" class="toggle-btn" type="button" aria-expanded="false" aria-controls="essay-draft-box">
-            Zobraziť aktuálny draft (December 2026)
-          </button>
+          <div class="essay-actions">
+            <button id="toggle-essay-btn" class="toggle-btn" type="button" aria-expanded="false" aria-controls="essay-draft-box">
+              Zobraziť aktuálny draft (December 2026)
+            </button>
+            <a class="text-link" href="essay-draft.txt" target="_blank" rel="noopener noreferrer">Otvoriť čistý text (.txt)</a>
+          </div>
 
-          <div id="essay-draft-box" class="essay-draft-box">
-            <span class="essay-meta">Pracovná verzia (Draft) · Rozsah: ~3 600 znakov</span>
-            <p>
-              Vďaka predošlému štúdiu na Fakulte informatiky (FI) prebehla adaptácia na nové prostredie a ľudí bez problémov. Priestory aj univerzitnú atmosféru som už poznal. Hoci som prvý ročník na FI úspešne dokončil, prevážila predstava o mojej budúcnosti, ktorá nespočíva v čisto technickom IT. Rozhodujúci bol záujem pochopiť nielen to, ako systémy fungujú, ale aj prečo vznikajú, namiesto slepého vytvárania riešení podľa zadania, ktorého širšiemu zmyslu nerozumiem. Toto rozhodnutie dnes vôbec neľutujem.
-            </p>
-            <p>
-              Objektívne povedané, prvý semester na ESF bol z pohľadu časového zaťaženia miernejší, čo mi dalo viac priestoru na prácu a vlastné projekty. Neznamená to však, že štúdium je jednoduché – algoritmické uvažovanie som musel nahradiť rozmýšľaním v širších súvislostiach. Veľkým pozitívom celého semestra bolo, že som prakticky na každom predmete narazil na skvelých cvičiacich a prednášajúcich, čo veľmi zlepšilo priebeh semestra.
-            </p>
-            <p>
-              Technické a matematické predmety mi vďaka základu zo strednej školy a z FI šli celkom od ruky. Matematika pro ekonomy ma nakoniec celkom bavila, vyžadovala si prípravu, ale nezabrala toľko času, koľko som čakal, a pred skúškou si verím. Pri PB168 (Databázové systémy) a Applied Information Systems sa však prejavila odvrátená strana mojej istoty. Na PV028 som nechodil, semináre často odpadávali a išlo skôr o zaujímavé samoštúdium. Pri oboch predmetoch som kvôli iným povinnostiam opakovane posúval prácu na projektoch na poslednú chvíľu. Zbytočne som sa tak dostával do časového stresu pri úlohách, ktoré mi inak sedeli.
-            </p>
-            <p>
-              Najväčšou výzvou boli netechnické a pojmové predmety. Jednoznačne najťažšie je pre mňa Finanční účetnictví. Nikdy som sa s ním nestretol, čo bola citeľná nevýhoda oproti absolventom obchodných akadémií. Hoci učivo postupne zvládam, očakávam tu najťažšiu skúšku. Potrebujem čas na premýšľanie a práca v časovej tiesni mi nesedí. Najväčšou „otravou“ bola Angličtina kvôli frekvencii dvakrát týždenne po dve hodiny; gramatika je v poriadku, ale veľké množstvo novej terminológie bude na skúške to najhoršie. Naopak, príjemným prekvapením bolo Akademické psaní – zo začiatku ma otravovalo, no keďže písanie nie je moja silná stránka, dalo mi veľa do ďalšieho štúdia a záverečné písanie eseje ma nakoniec reálne bavilo. Úvod do POIN splnil účel ako pohodový predmet s aktuálnymi témami a skvelými prednášajúcimi.
-            </p>
-            <p>
-              Mojím prirodzeným štýlom učenia je „learning by doing“, preto som pri pojmových predmetoch prípravu pasívne odkladal. Prístup „skrátka si za to sadnem“ u mňa fungovať nebude, preto mením systém. Na skúškové aj ďalší semester si vyhradím niekoľko pevných 90-minútových blokov týždenne mimo práce a vlastných projektov. Pri účtovníctve budem trénovať príklady aj na čas, aby som odbúral stres z časovej tiesne. Pri angličtine rozdelím odbornú slovnú zásobu na krátke denné opakovania.
-            </p>
-            <p>
-              Výraznou oporou mi počas semestra boli AI nástroje, ktoré som využíval na štruktúrovanie myšlienok, konzultáciu postupov a šetrenie času pri rutine. Zároveň som si však v praxi overil, že bez kritického myslenia a kontroly faktov generujú len vágne odpovede. Prvý semester mi tak dal širší biznisový pohľad na IT a jasnú spätnú väzbu o mojich slabinách. Technický základ je veľkou výhodou, ale bez systematickej prípravy aj v netechnických predmetoch a pevnejšej disciplíny v organizácii času sám o sebe nestačí.
-            </p>
+          <div id="essay-draft-box" class="essay-draft-box" hidden>
+            <span class="essay-meta">Pracovná verzia (Draft) · Zdroj: essay-draft.txt</span>
+            <div id="essay-content" class="essay-content"></div>
           </div>
         </div>
       </section>
@@ -647,71 +198,6 @@
     Študijné portfólio · ESF MUNI · Aktualizované: December 2026
   </footer>
 
-  <script>
-    // Tab switching logic with ARIA, keyboard navigation, and URL hash sync
-    const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
-    const tabPanels = Array.from(document.querySelectorAll('.tab-panel'));
-
-    function activateTab(target, updateHash = true) {
-      const targetPanel = document.getElementById(`tab-${target}`);
-      if (!targetPanel) return;
-
-      tabButtons.forEach((btn) => {
-        const isSelected = btn.getAttribute('data-tab') === target;
-        btn.classList.toggle('active', isSelected);
-        btn.setAttribute('aria-selected', String(isSelected));
-        btn.tabIndex = isSelected ? 0 : -1;
-      });
-
-      tabPanels.forEach((panel) => {
-        const isMatch = panel.id === `tab-${target}`;
-        panel.classList.toggle('active', isMatch);
-        panel.hidden = !isMatch;
-      });
-
-      if (updateHash && window.location.hash !== `#${target}`) {
-        history.replaceState(null, '', `#${target}`);
-      }
-    }
-
-    tabButtons.forEach((btn, index) => {
-      btn.addEventListener('click', () => {
-        activateTab(btn.getAttribute('data-tab'));
-      });
-
-      btn.addEventListener('keydown', (e) => {
-        let nextIndex = null;
-        if (e.key === 'ArrowRight') nextIndex = (index + 1) % tabButtons.length;
-        else if (e.key === 'ArrowLeft') nextIndex = (index - 1 + tabButtons.length) % tabButtons.length;
-        else if (e.key === 'Home') nextIndex = 0;
-        else if (e.key === 'End') nextIndex = tabButtons.length - 1;
-
-        if (nextIndex !== null) {
-          e.preventDefault();
-          const nextBtn = tabButtons[nextIndex];
-          nextBtn.focus();
-          activateTab(nextBtn.getAttribute('data-tab'));
-        }
-      });
-    });
-
-    // Restore tab from URL hash if valid
-    const initialHash = window.location.hash.replace('#', '');
-    if (['about', 'projects', 'essay'].includes(initialHash)) {
-      activateTab(initialHash, false);
-    }
-
-    // Expandable draft toggle in Essay section
-    const toggleEssayBtn = document.getElementById('toggle-essay-btn');
-    const essayDraftBox = document.getElementById('essay-draft-box');
-
-    toggleEssayBtn.addEventListener('click', () => {
-      const isOpen = essayDraftBox.classList.toggle('open');
-      toggleEssayBtn.setAttribute('aria-expanded', String(isOpen));
-      toggleEssayBtn.textContent = isOpen
-        ? 'Skryť aktuálny draft'
-        : 'Zobraziť aktuálny draft (December 2026)';
-    });
-  </script>
+  <script src="app.js" defer></script>
 </body>
 </html>
